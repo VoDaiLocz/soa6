@@ -1,0 +1,7 @@
+target/
+logs/
+.pids
+.idea/
+.vscode/
+*.log
+.DS_Store

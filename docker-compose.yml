@@ -1,0 +1,39 @@
+services:
+  auth-service:
+    build: ./auth-service
+    container_name: soa6-auth-service
+    ports:
+      - "8080:8080"
+
+  product-service:
+    build: ./product-service
+    container_name: soa6-product-service
+    ports:
+      - "8081:8081"
+
+  order-service:
+    build: ./order-service
+    container_name: soa6-order-service
+    ports:
+      - "8082:8082"
+    environment:
+      - PRODUCT_SERVICE_URL=http://product-service:8081
+    depends_on:
+      - product-service
+
+  report-service:
+    build: ./report-service
+    container_name: soa6-report-service
+    ports:
+      - "8083:8083"
+
+  client:
+    build: .
+    container_name: soa6-client
+    ports:
+      - "3000:80"
+    depends_on:
+      - auth-service
+      - product-service
+      - order-service
+      - report-service
